@@ -1,7 +1,7 @@
 package com.yunji.test;
 
-import com.yunji.hygiene.constant.JT808Const;
-import com.yunji.hygiene.util.ImeiUtil;
+import com.yunji.cup.constant.JT808Const;
+import com.yunji.cup.util.ImeiUtil;
 import org.junit.Before;
 import org.junit.Test;
 

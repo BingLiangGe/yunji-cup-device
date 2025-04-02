@@ -1,18 +1,45 @@
 package com.yunji.cup.dao.impl;
 
-import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.github.yulichang.base.MPJBaseServiceImpl;
 import com.yunji.cup.dao.IContainerDao;
 import com.yunji.cup.entity.po.ContainerPO;
 import com.yunji.cup.mapper.IContainerMapper;
 import org.springframework.stereotype.Repository;
 
+import java.util.Date;
 
+
+/**
+ * @author Mayn
+ */
 @Repository
 public class ContainerDaoImpl extends MPJBaseServiceImpl<IContainerMapper, ContainerPO> implements IContainerDao {
 
     @Override
-    public Integer cabinetOnline(Integer onlineStatus,String chip) {
-        return null;
+    public void updateVersion(String imei, String version) {
+        lambdaUpdate().set(ContainerPO::getVersion,version).eq(ContainerPO::getChipImei,imei).update();
+    }
+
+    @Override
+    public ContainerPO findByImei(String imei) {
+        return lambdaQuery().eq(ContainerPO::getChipImei,imei).one();
+    }
+
+    @Override
+    public void cabinetOffline(String imei, Date date) {
+        lambdaUpdate().set(ContainerPO::getOnlineTime,date).eq(ContainerPO::getChipImei,imei).eq(ContainerPO::getOnlineStatus,0).update();
+    }
+
+    @Override
+    public void cabinetOnline(String imei, Date date) {
+        lambdaUpdate().set(ContainerPO::getOnlineTime,date).eq(ContainerPO::getChipImei,imei).eq(ContainerPO::getOnlineStatus,1).update();
+
+    }
+
+    @Override
+    public void updateCabinet(Long containerId, Integer cgStatus, Integer rsStatus, Integer dpStatus, Integer sdStatus, Integer tiStatus, Integer apStatus, Integer rssi) {
+        lambdaUpdate().set(ContainerPO::getCargoDoorStatus,cgStatus).set(ContainerPO::getReadSwitchStatus,rsStatus).set(ContainerPO::getDustProofDoorStatus,dpStatus)
+                .set(ContainerPO::getShoppingDoorStatus,sdStatus).set(ContainerPO::getTrayInfraredStatus,tiStatus).set(ContainerPO::getAntiPinchInfraredStatus,apStatus)
+                .set(ContainerPO::getRssi,rssi).eq(ContainerPO::getContainerId,containerId).update();
     }
 }

@@ -112,7 +112,7 @@ public class JT808Decoder extends ByteToMessageDecoder {
 //                break;
             case JT808Const.TERMINAL_MSG_REPORT:
                 //printByteBuff(bb);
-                byte messageType = bb.getByte(12);
+                byte messageType =  bb.getByte(12);
                 ITranReportMsg strategy = TransReportFactory.getStrategy(messageType);
                 packet = strategy.getMsg(bb);
                 break;

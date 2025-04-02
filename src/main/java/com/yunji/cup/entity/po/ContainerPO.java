@@ -3,6 +3,7 @@ package com.yunji.cup.entity.po;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.yunji.cup.entity.po.common.BaseDelPO;
 import lombok.*;
 
 import java.util.Date;
@@ -11,10 +12,10 @@ import java.util.Date;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class ContainerPO {
+public class ContainerPO extends BaseDelPO {
 
     @TableId(type = IdType.AUTO)
-    private Long id;
+    private Long containerId;
 
     private String containerName;
     private String chipSn;
@@ -27,15 +28,15 @@ public class ContainerPO {
     private Long typeId;
     private Long shapeId;
     private Date bindTime;
-    private Integer delFlag;
-    private Long creator;
-    private String createName;
-    private Date createTime;
-    private Long updater;
-    private String updateName;
-    private Date updateTime;
     private Integer battleLevel;
     private Integer battleStatus;
     private Date updateBattleTime;
     private Integer sleepStatus;
+    private Integer rssi;  // 信号
+    private Integer cargoDoorStatus;         // 补货门状态
+    private Integer readSwitchStatus;   // 读书开关状态
+    private Integer dustProofDoorStatus;      // 防尘门状态
+    private Integer shoppingDoorStatus;       // 购物门状态
+    private Integer trayInfraredStatus;         // 托盘红外状态
+    private Integer antiPinchInfraredStatus;
 }

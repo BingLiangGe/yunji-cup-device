@@ -11,4 +11,5 @@ import com.yunji.cup.entity.po.UpgradeFilePO;
  **/
 public interface IUpgradeFileDao extends MPJBaseService<UpgradeFilePO> {
 
+    void finishTask(Long infoId);
 }

@@ -8,4 +8,9 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class UpgradeTaskDaoImpl extends MPJBaseServiceImpl<IUpgradeTaskMapper, UpgradeTaskPO> implements IUpgradeTaskDao {
+
+    @Override
+    public void finishTask(Long infoId) {
+        baseMapper.finishTask(infoId);
+    }
 }

@@ -1,7 +1,7 @@
 server:
-  port: 62521
+  port: 62541
 netty:
-  port: 62522
+  port: 62542
   threads:
     boss: 1
     worker: 4

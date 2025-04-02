@@ -13,14 +13,17 @@ import lombok.Setter;
 @Getter
 public class SysInfoReportResp extends ReportMsg{
     private int eventId; // 事件ID 4字节
-    private byte sleepMode;
-    private byte outLimitStatus; // 出仓 关闭为0
-    private byte inLimitStatus; // 进仓 关闭为0
-    private byte distanceMsb;  //红外距离高8位
-    private byte distanceLsb;  //红外距离低8位
-    private byte battleLevel;
-    private byte lockStatus;
-    private byte tissueStatus;
+    private byte rssi; // 信号
+    private byte cargoDoorStatus; // 补货门状态
+    private byte cargoTopStatus; // 补货仓顶部状态
+    private byte cargoBottomStatus; // 补货仓底部状态
+    private byte readSwitchStatus;  // 读数开关状态
+    private byte dustProofDoorOpenStatus; // 防尘门开到位开关状态
+    private byte dustProofDoorCloseStatus; // 防尘门关到位开关状态
+    private byte shoppingDoorOpenStatus; // 购物门开到位开关状态
+    private byte shoppingDoorCloseStatus; // 购物们关到位开关状态
+    private byte trayInfraredStatus; // 托盘红外检测
+    private byte antiPinchInfraredStatus; // 防夹手红外检测
 
     public SysInfoReportResp(ByteBuf byteBuf) {
         super(byteBuf);
@@ -31,13 +34,16 @@ public class SysInfoReportResp extends ReportMsg{
         super.parseBody();
         ByteBuf bb = this.payload;
         this.setEventId(bb.readInt());
-        this.setSleepMode(bb.readByte());
-        this.setOutLimitStatus(bb.readByte());
-        this.setInLimitStatus(bb.readByte());
-        this.setDistanceMsb(bb.readByte());
-        this.setDistanceLsb(bb.readByte());
-        this.setBattleLevel(bb.readByte());
-        this.setLockStatus(bb.readByte());
-        this.setTissueStatus(bb.readByte());
+        this.setRssi(bb.readByte());
+        this.setCargoDoorStatus(bb.readByte());
+        this.setCargoTopStatus(bb.readByte());
+        this.setCargoBottomStatus(bb.readByte());
+        this.setReadSwitchStatus(bb.readByte());
+        this.setDustProofDoorOpenStatus(bb.readByte());
+        this.setDustProofDoorCloseStatus(bb.readByte());
+        this.setShoppingDoorOpenStatus(bb.readByte());
+        this.setShoppingDoorCloseStatus(bb.readByte());
+        this.setTrayInfraredStatus(bb.readByte());
+        this.setAntiPinchInfraredStatus(bb.readByte());
     }
 }

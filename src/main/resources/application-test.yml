@@ -7,7 +7,7 @@ spring:
     # 端口，默认为6379
     port: 16379
     # 数据库索引
-    database: 4
+    database: 5
     # 密码
     password: kzV70wTxAiIlY3Jv
     # 连接超时时间
@@ -26,7 +26,7 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
     username: root
     password: qwe123!@#
-    url: jdbc:mysql://117.21.14.222:3380/hygiene?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
+    url: jdbc:mysql://117.21.14.222:3380/drop_cup?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
     hikari:
       # 最大连接池大小
       maximum-pool-size: 30

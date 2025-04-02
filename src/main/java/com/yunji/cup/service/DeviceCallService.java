@@ -6,7 +6,7 @@ import com.yunji.cup.entity.domain.DeviceException;
 import com.yunji.cup.entity.domain.req.jt808.TransMsg;
 import com.yunji.cup.entity.dto.DropCupCommandDTO;
 import com.yunji.cup.entity.enums.DeviceErrorEnum;
-import com.yunji.cup.entity.enums.TransEnum;
+import com.yunji.cup.entity.enums.TransStrategyEnum;
 import com.yunji.cup.handler.strategy.jt808.AbsChannelReadHandler;
 import com.yunji.cup.handler.strategy.tran.ITransMsgStrategy;
 import com.yunji.cup.handler.strategy.tran.TransMsgStrategyFactory;
@@ -28,10 +28,11 @@ import java.util.concurrent.TimeUnit;
 public class DeviceCallService {
 
     public boolean ping(String imei, boolean reportStatus) {
-        return command(new DropCupCommandDTO(TransEnum.PING.getCmd(), reportStatus ? 0 : -1, imei));
+        return command(new DropCupCommandDTO(TransStrategyEnum.PING.name(), reportStatus ? 0 : -1, imei));
     }
 
     public boolean command(DropCupCommandDTO dto) {
+        // 可能有传cmd 可能没传cmd
         try {
             String imei = dto.getImei();
             Channel channel = ChannelManager.getChannel(imei);

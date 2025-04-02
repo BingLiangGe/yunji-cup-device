@@ -33,6 +33,7 @@ public enum DeviceErrorEnum {
     CHECKED_212507(212507, "绑定失败,绑定信息{0}"),
     CHECKED_212508(212508, "设备已经绑定,绑定信息{0}"),
     CHECKED_212509(212509, "未找到货柜类型信息,绑定信息{0}"),
+    CHECKED_212510(212510, "购买杯数不合规,0<{0}<3"),
     ;
     private final Integer code;
     private final String message;

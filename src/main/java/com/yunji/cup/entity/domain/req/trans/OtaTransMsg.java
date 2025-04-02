@@ -1,30 +1,22 @@
 package com.yunji.cup.entity.domain.req.trans;
 
 import com.yunji.cup.entity.domain.req.jt808.TransMsg;
-import com.yunji.cup.handler.strategy.report.ITranReportMsg;
+import com.yunji.cup.util.AsciiUtil;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
-import java.nio.ByteBuffer;
-
 /**
  * @author : peter-zhu
- * @date : 2025/2/14 18:14
+ * @date : 2025/2/19 17:12
  * @description : TODO
  **/
 @EqualsAndHashCode(callSuper = true)
 @Data
 public class OtaTransMsg extends TransMsg {
+    private String versionPrefix;
 
-
-    private byte otaId;
-    private byte[] chunk;
-
+    @Override
     public byte[] getContentBytes() {
-        // 堆内存 可以自动回收 不用担心内存泄漏
-        ByteBuffer buffer = ByteBuffer.allocate(1 + ITranReportMsg.PACKET_SIZE);
-        buffer.put(otaId);
-        buffer.put(chunk);
-        return buffer.array();
+        return AsciiUtil.toByte(versionPrefix);
     }
 }

@@ -10,15 +10,14 @@ import lombok.EqualsAndHashCode;
  **/
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class UpgradeCommandDTO extends DropCupCommandDTO {
-    private Long fileId;
-    private Long infoId;
+public class UpgradeCommandDTO  extends DropCupCommandDTO  {
+    private String filePath;
 
-    public UpgradeCommandDTO(){}
-
-    public UpgradeCommandDTO(String cmd, int eventId, String imei, Long fileId, Long infoId) {
+    public UpgradeCommandDTO(String cmd, String imei, int eventId,  String filePath) {
         super(cmd, eventId, imei);
-        this.fileId = fileId;
-        this.infoId = infoId;
+        this.filePath = filePath;
+    }
+
+    public UpgradeCommandDTO() {
     }
 }

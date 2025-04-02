@@ -10,4 +10,5 @@ import com.yunji.cup.entity.po.ContainerCellPO;
  **/
 public interface IContainerCellDao extends MPJBaseService<ContainerCellPO> {
 
+    void updateCabinetCell(Integer ordinal, Long containerId, Integer topStatus, Integer bottomStatus);
 }

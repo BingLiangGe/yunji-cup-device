@@ -3,6 +3,7 @@ package com.yunji.cup.entity.po;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.yunji.cup.entity.po.common.BaseDelPO;
 import lombok.*;
 
 import java.time.Instant;
@@ -11,11 +12,10 @@ import java.time.Instant;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class ContainerCellPO {
+public class ContainerCellPO extends BaseDelPO {
 
     @TableId(type = IdType.AUTO)
-    private Integer id;
-
+    private Long cellId;
     private Long containerId;
     private Integer ordinal;
     private Integer productId;
@@ -27,16 +27,9 @@ public class ContainerCellPO {
     private Instant lackTime;
     private Integer ceilingQuantity;
     private Integer sendStatus;
-    private Integer delFlag;
-    private Long creator;
-    private String createName;
-    private Instant createTime;
-    private Long updater;
-    private String updateName;
-    private Instant updateTime;
     private Integer distance;
-    private Integer inLimitStatus;
-    private Integer outLimitStatus;
+    private Integer topInfraredStatus;
+    private Integer bottomInfraredStatus;
     private Integer lockStatus;
 
 }

@@ -14,8 +14,8 @@ import lombok.EqualsAndHashCode;
 @Data
 public class TerminalResp extends DataPacket {
     private short replyFlowId; //应答流水号 2字节
-    private short replyId; //应答 ID  2字节
-    private byte result;
+    private byte replyId; //应答 ID  2字节
+    private short result;
 
     public TerminalResp(ByteBuf byteBuf) {
         super(byteBuf);
@@ -23,9 +23,10 @@ public class TerminalResp extends DataPacket {
 
     @Override
     public void parseBody() {
+        // FIXME 后续处理
         super.parseBody();
         this.setReplyFlowId(super.payload.readShort());
-        this.setReplyId(super.payload.readShort());
-        this.setResult(super.payload.readByte());
+        this.setReplyId(super.payload.readByte());
+//        this.setResult(super.payload.readShort());
     }
 }

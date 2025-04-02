@@ -6,6 +6,7 @@ import com.yunji.cup.entity.domain.DataPacket;
 import com.yunji.cup.server.JT808ChannelInitializer;
 import com.yunji.cup.service.DeviceService;
 import com.yunji.cup.service.SystemUtil;
+import com.yunji.cup.util.JsonUtil;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelHandler;
 import io.netty.channel.ChannelHandlerContext;
@@ -43,6 +44,11 @@ public class ChannelReadHandler extends SimpleChannelInboundHandler<DataPacket> 
     protected void channelRead0(ChannelHandlerContext channelHandlerContext, DataPacket dataPacket) {
         try {
             AbsChannelReadHandler<? extends DataPacket> strategy = JT808ChannelInitializer.getStrategy(dataPacket.getHeader().getMsgId());
+            if (strategy == null) {
+                log.error("未获取到策略:{}", JsonUtil.toJsonString(dataPacket.getHeader()));
+                log.error("msgId:{}",String.format("%04x",dataPacket.getHeader().getMsgId()));
+                return;
+            }
             strategy.readData(channelHandlerContext, dataPacket);
         } catch (Exception e) {
             String imei = ChannelManager.getImei(channelHandlerContext.channel());
@@ -83,7 +89,7 @@ public class ChannelReadHandler extends SimpleChannelInboundHandler<DataPacket> 
                 if (!SystemUtil.redisCache.hasKey(DeviceCacheCode.DEVICE_SLEEP)) {
                     log.error("客户端{}出现问题,非休眠且长时间没接到客户端数据,即将关闭连接 imei:{}", channel.remoteAddress(), imei);
                     ctx.close();
-//                    deviceService.cabinetOffline(imei);
+                    deviceService.cabinetOffline(imei);
                 }
             } else if (state == IdleState.WRITER_IDLE) {
                 log.error("客户端{}写入超时", channel.remoteAddress());

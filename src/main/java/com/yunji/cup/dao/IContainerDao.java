@@ -3,7 +3,6 @@ package com.yunji.cup.dao;
 import com.github.yulichang.base.MPJBaseService;
 import com.yunji.cup.entity.po.ContainerPO;
 
-import javax.annotation.Resource;
 import java.util.Date;
 
 /**
@@ -13,6 +12,13 @@ import java.util.Date;
  */
 public interface IContainerDao extends MPJBaseService<ContainerPO> {
 
-    public Integer cabinetOnline(Integer onlineStatus,String chip);
+    void updateVersion(String imei, String version);
 
+    ContainerPO findByImei(String imei);
+
+    void cabinetOffline(String imei, Date date);
+
+    void cabinetOnline(String imei, Date date);
+
+    void updateCabinet(Long containerId, Integer cgStatus, Integer rsStatus, Integer dpStatus, Integer sdStatus, Integer tiStatus, Integer apStatus, Integer rssi);
 }

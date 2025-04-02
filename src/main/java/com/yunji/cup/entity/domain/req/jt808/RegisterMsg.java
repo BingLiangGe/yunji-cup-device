@@ -2,7 +2,9 @@ package com.yunji.cup.entity.domain.req.jt808;
 
 import com.yunji.cup.entity.domain.DataPacket;
 import io.netty.buffer.ByteBuf;
+import io.netty.buffer.ByteBufUtil;
 import lombok.Data;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * @Author: peter
@@ -11,6 +13,7 @@ import lombok.Data;
  * @Version: 1.0
  */
 @Data
+@Slf4j
 public class RegisterMsg extends DataPacket {
 
     private short provinceId;//省域ID 2字节
@@ -35,5 +38,6 @@ public class RegisterMsg extends DataPacket {
         this.setTerminalId(readString(7));
         this.setLicensePlateColor(bb.readByte());
         this.setLicensePlate(readString(bb.readableBytes()));
+        log.debug("剩下的报文:{}",ByteBufUtil.hexDump(bb.readBytes(bb.readableBytes())));
     }
 }

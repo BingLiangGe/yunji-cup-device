@@ -13,19 +13,17 @@ import java.nio.ByteBuffer;
 @Data
 public class OperateTransMsg extends TransMsg {
 
-    private byte openNum;
-    private byte action;
+    private byte ordinal;
+    private byte operateType;
 
     public OperateTransMsg() {
     }
 
-
-
     public byte[] getContentBytes() {
         // 堆内存 可以自动回收 不用担心内存泄漏
-        ByteBuffer buffer = ByteBuffer.allocate(2 + 2);
-        buffer.put(openNum);
-        buffer.put(action);
+        ByteBuffer buffer = ByteBuffer.allocate(2);
+        buffer.put(ordinal);
+        buffer.put(operateType);
         return buffer.array();
     }
 }

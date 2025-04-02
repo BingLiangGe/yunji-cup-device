@@ -3,7 +3,7 @@ package com.yunji.cup.handler.strategy.tran;
 import com.yunji.cup.entity.domain.req.jt808.TransMsg;
 import com.yunji.cup.entity.domain.req.trans.EmptyTransMsg;
 import com.yunji.cup.entity.dto.DropCupCommandDTO;
-import com.yunji.cup.entity.enums.TransEnum;
+import com.yunji.cup.entity.enums.TransFirstLevelEnum;
 
 /**
  * @author : peter-zhu
@@ -15,7 +15,7 @@ public class PingStrategy implements ITransMsgStrategy {
     public TransMsg strategyTranMsg(DropCupCommandDTO cmd) {
         EmptyTransMsg getDeviceInfo = new EmptyTransMsg();
         getDeviceInfo.setEventId(-1);
-        getDeviceInfo.setMessageType(TransEnum.PING.getIssueType());
+        getDeviceInfo.setMessageType(TransFirstLevelEnum.PING.getCode());
         return getDeviceInfo;
     }
 }

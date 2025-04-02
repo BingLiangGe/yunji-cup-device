@@ -16,22 +16,16 @@ public class DropCupCommandDTO {
     private String cmd;
     @NotBlank(message = "imei不能为空")
     private String imei;
+    private byte ordinal;
+    private Integer quantity;
     private int eventId;
 
-    public DropCupCommandDTO(){}
+    public DropCupCommandDTO() {
+    }
 
     public DropCupCommandDTO(String cmd, int eventId, String imei) {
         this.cmd = cmd;
-        this.eventId = eventId;
         this.imei = imei;
-    }
-
-    @Override
-    public String toString() {
-        return "DropCupCommandDTO{" +
-                "cmd='" + cmd + '\'' +
-                ", imei='" + imei + '\'' +
-                ", eventId=" + eventId +
-                '}';
+        this.eventId = eventId;
     }
 }

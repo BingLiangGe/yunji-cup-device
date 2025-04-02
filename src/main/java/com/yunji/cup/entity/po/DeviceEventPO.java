@@ -1,17 +1,19 @@
 package com.yunji.cup.entity.po;
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.yunji.cup.entity.po.common.BasePO;
 import lombok.*;
-
-import java.util.Date;
 
 
 @TableName("tl_device_event")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class DeviceEventPO {
-    private Long id;
+public class DeviceEventPO extends BasePO {
+    @TableId(type = IdType.AUTO)
+    private Long eventId;
 
     private String eventParam;
     private Long eventDataId;
@@ -40,11 +42,5 @@ public class DeviceEventPO {
     private String beforeCmd;
     private String afterCmd;
     private Integer finishStatus;
-    private Long creator;
-    private String createName;
-    private Date createTime;
-    private Long updater;
-    private String updateName;
-    private Date updateTime;
 
 }

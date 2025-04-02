@@ -8,4 +8,8 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class UpgradeFileDaoImpl extends MPJBaseServiceImpl<IUpgradeFileMapper, UpgradeFilePO> implements IUpgradeFileDao {
+    @Override
+    public void finishTask(Long infoId) {
+
+    }
 }

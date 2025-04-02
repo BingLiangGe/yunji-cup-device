@@ -12,20 +12,8 @@ import java.io.Serializable;
 @Data
 public class UpGradeFileDTO implements Serializable {
     private static final long serialVersionUID = 1L;
-    private String imei;
-    private Long fileId;
     private Long infoId;
-    private String versionPrefix;
-    private String version;
+    private String imei;
+    private String filePath;
 
-    @Override
-    public String toString() {
-        return "UpGradeFileData{" +
-                "fileId=" + fileId +
-                ", imei='" + imei + '\'' +
-                ", infoId=" + infoId +
-                ", versionPrefix='" + versionPrefix + '\'' +
-                ", version='" + version + '\'' +
-                '}';
-    }
 }

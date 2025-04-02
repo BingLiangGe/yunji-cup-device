@@ -2,6 +2,7 @@ package com.yunji.cup.handler.convert;
 
 import com.yunji.cup.entity.domain.resp.report.SysInfoReportResp;
 import com.yunji.cup.entity.dto.DeviceInfoDTO;
+import com.yunji.cup.handler.validate.DeviceValidate;
 
 import java.util.Date;
 
@@ -11,17 +12,20 @@ import java.util.Date;
  * @description : TODO
  **/
 public class DeviceConvert {
+
     public static DeviceInfoDTO convert(SysInfoReportResp msg) {
         DeviceInfoDTO devInfo = new DeviceInfoDTO();
         devInfo.setEventId((long) msg.getEventId());
         devInfo.setImei(msg.getHeader().getImei());
-//        devInfo.setSleepStatus((int) msg.getSleepMode());
-//        devInfo.setLockStatus((int) msg.getLockStatus());
-//        devInfo.setInLimitStatus((int) msg.getInLimitStatus());
-//        devInfo.setOutLimitStatus((int) msg.getOutLimitStatus());
-//        devInfo.setDistance(((msg.getDistanceMsb() & 0xFF) << 8) | (msg.getDistanceLsb() & 0xFF));
-//        devInfo.setBattleLevel((int) msg.getBattleLevel());
-//        devInfo.setTissueStatus((int) msg.getTissueStatus());
+        devInfo.setRssi((int) msg.getRssi());
+        devInfo.setCargoDoorStatus((int) msg.getCargoDoorStatus());
+        devInfo.setTopInfraredStatus((int) msg.getCargoTopStatus());
+        devInfo.setBottomInfraredStatus((int) msg.getCargoBottomStatus());
+        devInfo.setReadSwitchStatus((int) msg.getReadSwitchStatus());
+        devInfo.setDustProofDoorStatus(DeviceValidate.getDeviceStatus(msg.getDustProofDoorOpenStatus(), msg.getDustProofDoorCloseStatus()));
+        devInfo.setShoppingDoorStatus(DeviceValidate.getDeviceStatus(msg.getShoppingDoorOpenStatus(), msg.getShoppingDoorCloseStatus()));
+        devInfo.setTrayInfraredStatus((int)msg.getTrayInfraredStatus());
+        devInfo.setAntiPinchInfraredStatus((int)msg.getAntiPinchInfraredStatus());
         devInfo.setLastTime(new Date());
         return devInfo;
     }

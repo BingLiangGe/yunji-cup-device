@@ -25,20 +25,14 @@ public class TransReportFactory {
     @Resource
     private SysInfoReport sysInfoReport;
     @Resource
-    private OtaReadyReport otaReadyAck;
-    @Resource
-    private OtaDataReceiveReport otaDataReceiveAck;
-    @Resource
-    private OtaDataEopReport otaDataEopAck;
+    private OtaReport otaAck;
 
 
     @PostConstruct
     public void init() {
         strategies.put(TransReportEnum.VERSION_INFO.getCmd(), versionInfoReport);
         strategies.put(TransReportEnum.SYS_INFO.getCmd(), sysInfoReport);
-        strategies.put(TransReportEnum.OTA_READY.getCmd(), otaReadyAck);
-        strategies.put(TransReportEnum.OTA_DATA_RECEIVE.getCmd(), otaDataReceiveAck);
-        strategies.put(TransReportEnum.OTA_DATA_EOP.getCmd(), otaDataEopAck);
+        strategies.put(TransReportEnum.OTA_READY.getCmd(), otaAck);
     }
 
     public static ITranReportMsg getStrategy(byte messageType) {

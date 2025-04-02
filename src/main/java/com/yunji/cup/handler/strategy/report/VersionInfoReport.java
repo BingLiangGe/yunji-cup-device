@@ -24,7 +24,7 @@ public class VersionInfoReport extends AbsTranReportMsg {
     public TransReportDTO handleReport(ChannelHandlerContext ctx, ReportMsg msg) {
         GetVersionResp vsp = (GetVersionResp) msg;
         log.info("VersionInfoReport vsp msg:{}", JsonUtil.toJsonString(vsp));
-//        deviceService.updateVersion(msg.getHeader().getImei(),vsp.getVersion());
+        deviceService.updateVersion(msg.getHeader().getImei(),vsp.getVersion());
         CommonResp resp = CommonResp.success(msg, AbsChannelReadHandler.getSerialNumber(ctx.channel()));
         return new TransReportDTO(true, true, resp);
     }

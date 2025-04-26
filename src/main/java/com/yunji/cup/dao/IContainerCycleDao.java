@@ -2,6 +2,7 @@ package com.yunji.cup.dao;
 
 import com.github.yulichang.base.MPJBaseService;
 import com.yunji.cup.entity.po.ContainerCyclePO;
+import com.yunji.cup.entity.po.ContainerPO;
 
 import java.util.Date;
 
@@ -14,5 +15,5 @@ public interface IContainerCycleDao extends MPJBaseService<ContainerCyclePO> {
 
     void modifyNewestCycle(Date date, Long newestCycleId);
 
-    Long getNewestCycleId(String imei, Integer code);
+    ContainerCyclePO getNewestCycle(String imei);
 }

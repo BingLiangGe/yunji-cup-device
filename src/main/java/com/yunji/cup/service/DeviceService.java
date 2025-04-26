@@ -49,16 +49,16 @@ public class DeviceService {
     @Transactional(rollbackFor = Exception.class)
     public void cabinetOnline(String imei) {
         containerDao.cabinetOnline(imei, new Date());
-        handleCycle(imei, true);
+        handleCycle(imei, OnlineStatus.ONLINE.getCode());
     }
 
     @Transactional(rollbackFor = Exception.class)
     public void cabinetOffline(String imei) {
         containerDao.cabinetOffline(imei, new Date());
-        handleCycle(imei, false);
+        handleCycle(imei, OnlineStatus.OFFLINE.getCode());
     }
 
-    public void handleCycle(String imei, boolean online) {
+    public void handleCycle(String imei, Integer status) {
         Date date = new Date();
         String key = DeviceLockCode.DEVICE_CYCLE_LOCK + imei;
         boolean getLock = LockUtil.tryLock(key, 3, 10, TimeUnit.SECONDS);
@@ -66,21 +66,20 @@ public class DeviceService {
             if (getLock) {
                 ContainerPO container = containerDao.findByImei(imei);
                 if (container != null) {
+                    ContainerCyclePO newestCycle = containerCycleDao.getNewestCycle(imei);
                     ContainerCyclePO cycle = new ContainerCyclePO();
-                    cycle.setContainerId(container.getContainerId());
+                    cycle.setContainerId(cycle.getId());
+                    cycle.setCycleType(status);
                     cycle.setCreateTime(date);
                     cycle.setChipImei(imei);
                     cycle.setStartTime(date);
-                    if (online) {
-                        cycle.setCycleType(OnlineStatus.ONLINE.getCode());
-                        Long newestCycleId = containerCycleDao.getNewestCycleId(imei, OnlineStatus.OFFLINE.getCode());
-                        containerCycleDao.modifyNewestCycle(date, newestCycleId);
+                    if (newestCycle != null) {
+                        if (!status.equals(newestCycle.getCycleType())) {
+                            containerCycleDao.modifyNewestCycle(date, newestCycle.getId());
+                        }
                     } else {
-                        cycle.setCycleType(OnlineStatus.OFFLINE.getCode());
-                        Long newestCycleId = containerCycleDao.getNewestCycleId(imei, OnlineStatus.ONLINE.getCode());
-                        containerCycleDao.modifyNewestCycle(date, newestCycleId);
+                        containerCycleDao.save(cycle);
                     }
-                    containerCycleDao.save(cycle);
                 }
             }
         } finally {

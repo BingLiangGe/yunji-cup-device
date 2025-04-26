@@ -60,10 +60,10 @@ public class DeviceService {
 
     public void handleCycle(String imei, Integer status) {
         Date date = new Date();
-        String key = DeviceLockCode.DEVICE_CYCLE_LOCK + imei;
-        boolean getLock = LockUtil.tryLock(key, 3, 10, TimeUnit.SECONDS);
-        try {
-            if (getLock) {
+//        String key = DeviceLockCode.DEVICE_CYCLE_LOCK + imei;
+//        boolean getLock = LockUtil.tryLock(key, 3, 10, TimeUnit.SECONDS);
+//        try {
+//            if (getLock) {
                 ContainerPO container = containerDao.findByImei(imei);
                 if (container != null) {
                     ContainerCyclePO newestCycle = containerCycleDao.getNewestCycle(imei);
@@ -81,10 +81,10 @@ public class DeviceService {
                         containerCycleDao.save(cycle);
                     }
                 }
-            }
-        } finally {
-            LockUtil.unlock(key);
-        }
+//            }
+//        } finally {
+//            LockUtil.unlock(key);
+//        }
     }
 
     @Transactional

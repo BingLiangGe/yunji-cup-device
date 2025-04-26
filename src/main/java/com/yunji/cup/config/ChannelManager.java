@@ -1,8 +1,6 @@
 package com.yunji.cup.config;
 
 import com.yunji.cup.entity.domain.DeviceChannel;
-import com.yunji.cup.entity.domain.DeviceException;
-import com.yunji.cup.entity.enums.DeviceErrorEnum;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelFutureListener;
 import io.netty.channel.group.ChannelGroup;
@@ -33,15 +31,29 @@ public class ChannelManager {
     //public static final AttributeKey<UpGradeFileData> FILE_DATA_KEY = AttributeKey.valueOf("fileData");
 
     private static final ChannelFutureListener remover = future -> {
-        String imei = future.channel().attr(TERMINAL_IMEI).get();
-        DeviceChannel deviceChannel = channelIdMap.get(imei);
-        if (deviceChannel != null && deviceChannel.getChannelId() == future.channel().id()) {
-            Channel channel = channelGroup.find(deviceChannel.getChannelId());
-//            byte[] byteBuf = channel.attr(ITranReportMsg.FILE_DATA_KEY).get();
-//            if (byteBuf != null)
-//                channel.attr(ITranReportMsg.FILE_DATA_KEY).set(null);
-            channelGroup.remove(channel);
-            channelIdMap.remove(imei);
+        try {
+//            String imei = future.channel().attr(TERMINAL_IMEI).get();
+//            DeviceChannel deviceChannel = channelIdMap.get(imei);
+//            if (deviceChannel != null && deviceChannel.getChannelId() == future.channel().id()) {
+//                Channel channel = channelGroup.find(deviceChannel.getChannelId());
+//    //            byte[] byteBuf = channel.attr(ITranReportMsg.FILE_DATA_KEY).get();
+//    //            if (byteBuf != null)
+//    //                channel.attr(ITranReportMsg.FILE_DATA_KEY).set(null);
+//                channelGroup.remove(channel);
+//                channelIdMap.remove(imei);
+//            }
+            String imei = future.channel().attr(TERMINAL_IMEI).get();
+            DeviceChannel deviceChannel = channelIdMap.get(imei);
+            if (deviceChannel != null && deviceChannel.getChannelId() == future.channel().id()) {
+                Channel channel = channelGroup.find(deviceChannel.getChannelId());
+                if (channel != null) {
+                    channelGroup.remove(channel);
+                    channel.attr(TERMINAL_IMEI).set(null); // <-- 关键，加上
+                }
+                channelIdMap.remove(imei);
+            }
+        } catch (Exception e) {
+            log.error("Error during channel removal", e);
         }
     };
 
@@ -75,17 +87,14 @@ public class ChannelManager {
         return channelIdMap.containsKey(imei) && getChannel(imei) != null;
     }
 
-    public static void onlineException(String imei) {
-        if (!online(imei))
-            throw new DeviceException(DeviceErrorEnum.CHECKED_202504, imei);
-    }
-
     public static void remove(String imei) {
         lock.lock();
         try {
             Channel channel = getChannel(imei);
-            if (channel != null)
+            if (channel != null) {
+                channel.attr(TERMINAL_IMEI).set(null);
                 channel.close();
+            }
         } finally {
             lock.unlock();
         }
@@ -107,4 +116,5 @@ public class ChannelManager {
         }
         return maps;
     }
+
 }

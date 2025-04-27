@@ -76,6 +76,7 @@ public class DeviceService {
                     if (newestCycle != null) {
                         if (!status.equals(newestCycle.getCycleType())) {
                             containerCycleDao.modifyNewestCycle(date, newestCycle.getId());
+                            containerCycleDao.save(cycle);
                         }
                     } else {
                         containerCycleDao.save(cycle);

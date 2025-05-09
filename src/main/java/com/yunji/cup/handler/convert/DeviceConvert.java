@@ -1,7 +1,7 @@
 package com.yunji.cup.handler.convert;
 
 import com.yunji.cup.entity.domain.resp.report.SysInfoReportResp;
-import com.yunji.cup.entity.dto.DeviceInfoDTO;
+import com.yunji.cup.entity.dto.CupDeviceInfoDTO;
 import com.yunji.cup.handler.validate.DeviceValidate;
 
 import java.util.Date;
@@ -13,8 +13,8 @@ import java.util.Date;
  **/
 public class DeviceConvert {
 
-    public static DeviceInfoDTO convert(SysInfoReportResp msg) {
-        DeviceInfoDTO devInfo = new DeviceInfoDTO();
+    public static CupDeviceInfoDTO convert(SysInfoReportResp msg) {
+        CupDeviceInfoDTO devInfo = new CupDeviceInfoDTO();
         devInfo.setEventId((long) msg.getEventId());
         devInfo.setImei(msg.getHeader().getImei());
         devInfo.setRssi((int) msg.getRssi());

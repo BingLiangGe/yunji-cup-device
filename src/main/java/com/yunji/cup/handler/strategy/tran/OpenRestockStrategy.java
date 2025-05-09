@@ -17,7 +17,7 @@ public class OpenRestockStrategy implements ITransMsgStrategy {
     public TransMsg strategyTranMsg(DropCupCommandDTO cmd) {
         OperateTransMsg rs = new OperateTransMsg();
         rs.setMessageType(TransFirstLevelEnum.ADD_CUP.getCode());
-        rs.setOrdinal(cmd.getOrdinal());
+        rs.setOrdinal((byte)1);
         rs.setOperateType(TransSecondLevelEnum.OPEN_RESTOCK_DOOR.getCode());
         return rs;
     }

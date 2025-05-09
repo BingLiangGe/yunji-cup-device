@@ -3,6 +3,7 @@ package com.yunji.cup.handler.strategy.report;
 import com.yunji.cup.entity.domain.resp.jt808.CommonResp;
 import com.yunji.cup.entity.domain.resp.report.ReportMsg;
 import com.yunji.cup.entity.domain.resp.report.SysInfoReportResp;
+import com.yunji.cup.entity.dto.CupDeviceInfoDTO;
 import com.yunji.cup.entity.dto.DeviceInfoDTO;
 import com.yunji.cup.entity.dto.TransReportDTO;
 import com.yunji.cup.entity.po.ContainerPO;
@@ -38,7 +39,7 @@ public class SysInfoReport extends AbsTranReportMsg {
         String imei = msg.getHeader().getImei();
         SysInfoReportResp sysInfo = (SysInfoReportResp) msg;
         log.info("ReportMsgHandler channelRead0 msg:{}", JsonUtil.toJsonString(msg));
-        DeviceInfoDTO devInfo = DeviceConvert.convert(sysInfo);
+        CupDeviceInfoDTO devInfo = DeviceConvert.convert(sysInfo);
         if (devInfo.getEventId() != null && devInfo.getEventId() > 0) {
             Date updateTime = deviceService.getUpdateTime(devInfo.getEventId());
             updateTime = updateTime == null ? new Date() : updateTime;

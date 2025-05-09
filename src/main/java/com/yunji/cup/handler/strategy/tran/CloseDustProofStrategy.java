@@ -11,7 +11,7 @@ public class CloseDustProofStrategy implements ITransMsgStrategy{
     public TransMsg strategyTranMsg(DropCupCommandDTO cmd) {
         OperateTransMsg msg = new OperateTransMsg();
         msg.setMessageType(TransFirstLevelEnum.ADD_CUP.getCode());
-        msg.setOrdinal(cmd.getOrdinal());
+        msg.setOrdinal((byte)1);
         msg.setOperateType(TransSecondLevelEnum.CLOSE_DUSTPROOF_DOOR.getCode());
         return msg;
     }

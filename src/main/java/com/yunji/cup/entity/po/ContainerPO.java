@@ -25,8 +25,6 @@ public class ContainerPO extends BaseDelPO {
     private Integer onlineStatus;
     private Date onlineTime;
     private Date offlineTime;
-    private Long typeId;
-    private Long shapeId;
     private Date bindTime;
     private Integer battleLevel;
     private Integer battleStatus;

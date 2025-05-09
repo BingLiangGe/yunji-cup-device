@@ -14,9 +14,9 @@ public class ShoppingStrategy implements ITransMsgStrategy{
     public TransMsg strategyTranMsg(DropCupCommandDTO cmd) {
         OperateTransMsg rs = new OperateTransMsg();
         rs.setMessageType(TransFirstLevelEnum.SHOPPING.getCode());
-        rs.setOrdinal(cmd.getOrdinal());
+        rs.setOrdinal((byte)1);
         boolean flag = true;
-        switch (cmd.getQuantity()) {
+        switch (cmd.getDtoList().get(0).getNums()) {
             case 1:
                 rs.setOperateType(TransSecondLevelEnum.SINGLE_PURCHASE_ONE_CUP.getCode());
                 break;
@@ -30,7 +30,7 @@ public class ShoppingStrategy implements ITransMsgStrategy{
                 flag = false;
         }
         if (!flag)
-            throw new DeviceException(CHECKED_212510, cmd.getQuantity());
+            throw new DeviceException(CHECKED_212510, cmd.getDtoList().get(0).getNums());
         return rs;
     }
 }

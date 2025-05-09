@@ -34,9 +34,7 @@ public class RegisterMsgHandler extends AbsChannelReadHandler<RegisterMsg> {
 
     @Override
     protected void readData(ChannelHandlerContext ctx, DataPacket msg) {
-        log.debug(msg.toString());
-        ChannelManager.add(msg.getHeader().getImei(), ctx.channel());
-        log.debug("RegisterMsgHandler readData 鉴权Imei:{}", msg.getHeader().getImei());
+        log.info("RegisterMsgHandler readData Imei:{}", msg.getHeader().getImei());
         //默认注册成功
         RegisterResp resp = RegisterResp.success(msg, getSerialNumber(ctx.channel()));
         write(ctx, resp);

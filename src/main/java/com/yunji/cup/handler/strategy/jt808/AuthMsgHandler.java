@@ -37,9 +37,9 @@ public class AuthMsgHandler extends AbsChannelReadHandler<AuthMsg>  {
 
     @Override
     protected void readData(ChannelHandlerContext ctx, DataPacket msg) {
-        log.debug(msg.toString());
-        ChannelManager.add(msg.getHeader().getImei(), ctx.channel());
-        String imei = ChannelManager.getImei(ctx.channel());
+        String imei = msg.getHeader().getImei();
+        log.info("AuthMsgHandler readData Imei:{}", imei);
+        ChannelManager.add(imei, ctx.channel());
         deviceService.cabinetOnline(imei);
         if (SystemUtil.redisCache().hasKey(DeviceCacheCode.DEVICE_UPGRADE_TASK + imei)) {
             UpGradeFileDTO info = DeviceFileCache.getInfo(imei);

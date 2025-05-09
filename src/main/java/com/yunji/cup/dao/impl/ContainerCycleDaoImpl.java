@@ -3,6 +3,7 @@ package com.yunji.cup.dao.impl;
 import com.github.yulichang.base.MPJBaseServiceImpl;
 import com.yunji.cup.dao.IContainerCycleDao;
 import com.yunji.cup.entity.po.ContainerCyclePO;
+import com.yunji.cup.entity.po.ContainerPO;
 import com.yunji.cup.mapper.IContainerCycleMapper;
 import org.springframework.stereotype.Repository;
 
@@ -19,7 +20,7 @@ public class ContainerCycleDaoImpl extends MPJBaseServiceImpl<IContainerCycleMap
     }
 
     @Override
-    public Long getNewestCycleId(String imei, Integer code) {
-        return baseMapper.getNewestCycleId(imei,code);
+    public ContainerCyclePO getNewestCycle(String imei ) {
+        return baseMapper.getNewestCycleId(imei);
     }
 }

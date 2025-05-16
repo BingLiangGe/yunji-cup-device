@@ -68,7 +68,7 @@ public class DeviceService {
                 if (container != null) {
                     ContainerCyclePO newestCycle = containerCycleDao.getNewestCycle(imei);
                     ContainerCyclePO cycle = new ContainerCyclePO();
-                    cycle.setContainerId(cycle.getId());
+                    cycle.setContainerId(container.getContainerId());
                     cycle.setCycleType(status);
                     cycle.setCreateTime(date);
                     cycle.setChipImei(imei);

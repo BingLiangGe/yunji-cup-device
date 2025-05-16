@@ -27,12 +27,12 @@ public class ContainerDaoImpl extends MPJBaseServiceImpl<IContainerMapper, Conta
 
     @Override
     public void cabinetOffline(String imei, Date date) {
-        lambdaUpdate().set(ContainerPO::getOnlineTime,date).eq(ContainerPO::getChipImei,imei).eq(ContainerPO::getOnlineStatus,0).update();
+        lambdaUpdate().set(ContainerPO::getOnlineTime,date).set(ContainerPO::getOnlineStatus,0).eq(ContainerPO::getChipImei,imei).update();
     }
 
     @Override
     public void cabinetOnline(String imei, Date date) {
-        lambdaUpdate().set(ContainerPO::getOnlineTime,date).eq(ContainerPO::getChipImei,imei).eq(ContainerPO::getOnlineStatus,1).update();
+        lambdaUpdate().set(ContainerPO::getOnlineTime,date).set(ContainerPO::getOnlineStatus,1).eq(ContainerPO::getChipImei,imei).update();
 
     }
 

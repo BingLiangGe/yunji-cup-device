@@ -27,7 +27,7 @@ public class ContainerDaoImpl extends MPJBaseServiceImpl<IContainerMapper, Conta
 
     @Override
     public void cabinetOffline(String imei, Date date) {
-        lambdaUpdate().set(ContainerPO::getOnlineTime,date).set(ContainerPO::getOnlineStatus,0).eq(ContainerPO::getChipImei,imei).update();
+        lambdaUpdate().set(ContainerPO::getOfflineTime,date).set(ContainerPO::getOnlineStatus,0).eq(ContainerPO::getChipImei,imei).update();
     }
 
     @Override
@@ -41,5 +41,15 @@ public class ContainerDaoImpl extends MPJBaseServiceImpl<IContainerMapper, Conta
         lambdaUpdate().set(ContainerPO::getCargoDoorStatus,cgStatus).set(ContainerPO::getReadSwitchStatus,rsStatus).set(ContainerPO::getDustProofDoorStatus,dpStatus)
                 .set(ContainerPO::getShoppingDoorStatus,sdStatus).set(ContainerPO::getTrayInfraredStatus,tiStatus).set(ContainerPO::getAntiPinchInfraredStatus,apStatus)
                 .set(ContainerPO::getRssi,rssi).eq(ContainerPO::getContainerId,containerId).update();
+    }
+
+    @Override
+    public void addStrandedNum(Long containerId,Integer strandedNum) {
+        baseMapper.addStrandedNum(containerId,strandedNum);
+    }
+
+    @Override
+    public void clearStrandedNum(Long containerId) {
+        baseMapper.clearStrandedNum(containerId);
     }
 }

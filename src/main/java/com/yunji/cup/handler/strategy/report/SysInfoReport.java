@@ -4,13 +4,12 @@ import com.yunji.cup.entity.domain.resp.jt808.CommonResp;
 import com.yunji.cup.entity.domain.resp.report.ReportMsg;
 import com.yunji.cup.entity.domain.resp.report.SysInfoReportResp;
 import com.yunji.cup.entity.dto.CupDeviceInfoDTO;
-import com.yunji.cup.entity.dto.DeviceInfoDTO;
 import com.yunji.cup.entity.dto.TransReportDTO;
+import com.yunji.cup.entity.enums.DeviceEventEnum;
 import com.yunji.cup.entity.po.ContainerPO;
 import com.yunji.cup.handler.convert.DeviceConvert;
 import com.yunji.cup.handler.strategy.jt808.AbsChannelReadHandler;
 import com.yunji.cup.service.DeviceInfoCache;
-import com.yunji.cup.service.SystemUtil;
 import com.yunji.cup.util.JsonUtil;
 import io.netty.buffer.ByteBuf;
 import io.netty.channel.ChannelHandlerContext;
@@ -18,8 +17,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
-
-import static java.util.concurrent.TimeUnit.HOURS;
 
 /**
  * @author : peter-zhu
@@ -30,7 +27,8 @@ import static java.util.concurrent.TimeUnit.HOURS;
 @Service
 public class SysInfoReport extends AbsTranReportMsg {
 
-
+    private static final String STATUS_NORMAL = "正常";
+    private static final String STATUS_ABNORMAL = "异常";
     private static final long EVENT_DIFF_TIME = 10 * 60 * 1000;
     private static final int SLEEP_HOURS = 2000;
 
@@ -40,6 +38,7 @@ public class SysInfoReport extends AbsTranReportMsg {
         SysInfoReportResp sysInfo = (SysInfoReportResp) msg;
         log.info("ReportMsgHandler channelRead0 msg:{}", JsonUtil.toJsonString(msg));
         CupDeviceInfoDTO devInfo = DeviceConvert.convert(sysInfo);
+        ContainerPO containerPO = deviceService.findByChipImei(imei);
         if (devInfo.getEventId() != null && devInfo.getEventId() > 0) {
             Date updateTime = deviceService.getUpdateTime(devInfo.getEventId());
             updateTime = updateTime == null ? new Date() : updateTime;
@@ -52,17 +51,29 @@ public class SysInfoReport extends AbsTranReportMsg {
                 if (devInfo.getCargoDoorStatus() == 1 && devInfo.getDustProofDoorStatus() == 1 && devInfo.getShoppingDoorStatus() == 1) {
                     deviceService.eventFinish(devInfo.getEventId());
                 }
+                Integer orderNum = deviceService.getEventParamNum(devInfo.getEventId(),DeviceEventEnum.ORDER.name());
+                if (orderNum != null) {
+                    if (devInfo.getTrayInfraredStatus().equals(1)){
+                        deviceService.clearStrandedNum(containerPO.getContainerId());
+                    }else {
+                        deviceService.addStrandedNum(containerPO.getContainerId(),orderNum);
+                    }
+                }
             }
+
         }
+
+        int runtimeStatus = 1;
+
         // 数据结果更新到缓存
         DeviceInfoCache.createInfo(devInfo);
-        ContainerPO containerPO = deviceService.findByChipImei(imei);
         if (containerPO != null) {
             // 更新状态到格子表
             deviceService.updateCabinetCell(1, containerPO.getContainerId(), devInfo.getTopInfraredStatus(), devInfo.getBottomInfraredStatus());
             // 更新状态到售卖柜表
             deviceService.updateCabinet(containerPO.getContainerId(), devInfo.getCargoDoorStatus(), devInfo.getDustProofDoorStatus(), devInfo.getReadSwitchStatus(),
                     devInfo.getShoppingDoorStatus(), devInfo.getTrayInfraredStatus(), devInfo.getAntiPinchInfraredStatus(), devInfo.getRssi());
+
         }
         CommonResp resp = CommonResp.success(msg, AbsChannelReadHandler.getSerialNumber(ctx.channel()));
         log.info("ReportMsgHandler channelRead0 msg:{}", msg);

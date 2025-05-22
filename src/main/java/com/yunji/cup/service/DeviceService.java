@@ -3,10 +3,12 @@ package com.yunji.cup.service;
 import com.yunji.cup.constant.DeviceCacheCode;
 import com.yunji.cup.constant.DeviceLockCode;
 import com.yunji.cup.dao.*;
+import com.yunji.cup.entity.dto.DeviceInfoDTO;
 import com.yunji.cup.entity.dto.UpGradeFileDTO;
 import com.yunji.cup.entity.enums.OnlineStatus;
 import com.yunji.cup.entity.po.ContainerCyclePO;
 import com.yunji.cup.entity.po.ContainerPO;
+import com.yunji.cup.entity.po.DeviceEventPO;
 import com.yunji.cup.util.LockUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
@@ -16,7 +18,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.util.Date;
-import java.util.concurrent.TimeUnit;
 
 /**
  * @author : peter-zhu
@@ -136,4 +137,15 @@ public class DeviceService {
         }
     }
 
+    public void clearStrandedNum(Long containerId) {
+        containerDao.clearStrandedNum(containerId);
+    }
+
+    public void addStrandedNum(Long containerId,Integer strandedNum) {
+        containerDao.addStrandedNum(containerId,strandedNum);
+    }
+
+    public Integer getEventParamNum(Long eventId, String typeName) {
+        return deviceEventDao.getEventParamNum(eventId,typeName);
+    }
 }

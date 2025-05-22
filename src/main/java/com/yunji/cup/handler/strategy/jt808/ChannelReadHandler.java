@@ -68,6 +68,8 @@ public class ChannelReadHandler extends SimpleChannelInboundHandler<DataPacket> 
             Channel channel = ctx.channel();
             log.debug("BaseChannelReadHandler channelInactive：{}", ChannelManager.getImei(channel));
             super.channelInactive(ctx);
+            String imei = ChannelManager.getImei(channel);
+            deviceService.cabinetOffline(imei);
             ctx.close();
         }
     }
@@ -88,8 +90,8 @@ public class ChannelReadHandler extends SimpleChannelInboundHandler<DataPacket> 
             if (state == IdleState.READER_IDLE) {
                 if (!SystemUtil.redisCache.hasKey(DeviceCacheCode.DEVICE_SLEEP)) {
                     log.error("客户端{}出现问题,非休眠且长时间没接到客户端数据,即将关闭连接 imei:{}", channel.remoteAddress(), imei);
-                    ctx.close();
                     deviceService.cabinetOffline(imei);
+                    ctx.close();
                 }
             } else if (state == IdleState.WRITER_IDLE) {
                 log.error("客户端{}写入超时", channel.remoteAddress());

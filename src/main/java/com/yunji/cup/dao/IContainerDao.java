@@ -21,4 +21,8 @@ public interface IContainerDao extends MPJBaseService<ContainerPO> {
     void cabinetOnline(String imei, Date date);
 
     void updateCabinet(Long containerId, Integer cgStatus, Integer rsStatus, Integer dpStatus, Integer sdStatus, Integer tiStatus, Integer apStatus, Integer rssi);
+
+    void addStrandedNum(Long containerId,Integer strandedNum);
+
+    void clearStrandedNum(Long containerId);
 }

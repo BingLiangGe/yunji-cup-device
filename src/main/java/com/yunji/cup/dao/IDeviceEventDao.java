@@ -1,6 +1,7 @@
 package com.yunji.cup.dao;
 
 import com.github.yulichang.base.MPJBaseService;
+import com.yunji.cup.entity.dto.DeviceInfoDTO;
 import com.yunji.cup.entity.po.DeviceEventPO;
 
 import java.util.Date;
@@ -17,4 +18,6 @@ public interface IDeviceEventDao extends MPJBaseService<DeviceEventPO> {
     void eventFinish(Long eventId, Date date);
 
     Date getUpdateTime(Long eventId);
+
+    Integer getEventParamNum(Long eventId, String eventType);
 }

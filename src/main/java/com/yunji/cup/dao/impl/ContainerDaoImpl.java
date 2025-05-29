@@ -44,8 +44,8 @@ public class ContainerDaoImpl extends MPJBaseServiceImpl<IContainerMapper, Conta
     }
 
     @Override
-    public void addStrandedNum(Long containerId,Integer strandedNum) {
-        baseMapper.addStrandedNum(containerId,strandedNum);
+    public void addStrandedNum(Long containerId,Integer strandedNum,Long eventId) {
+        baseMapper.addStrandedNum(containerId,strandedNum,eventId);
     }
 
     @Override

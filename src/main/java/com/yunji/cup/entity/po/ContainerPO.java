@@ -31,6 +31,7 @@ public class ContainerPO extends BaseDelPO {
     private Date updateBattleTime;
     private Integer sleepStatus;
     private Integer rssi;  // 信号
+    private Long eventId;
     private Integer cargoDoorStatus;         // 补货门状态
     private Integer readSwitchStatus;   // 读书开关状态
     private Integer dustProofDoorStatus;      // 防尘门状态

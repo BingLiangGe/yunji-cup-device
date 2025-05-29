@@ -141,8 +141,8 @@ public class DeviceService {
         containerDao.clearStrandedNum(containerId);
     }
 
-    public void addStrandedNum(Long containerId,Integer strandedNum) {
-        containerDao.addStrandedNum(containerId,strandedNum);
+    public void addStrandedNum(Long containerId,Integer strandedNum,Long eventId) {
+        containerDao.addStrandedNum(containerId,strandedNum,eventId);
     }
 
     public Integer getEventParamNum(Long eventId, String typeName) {

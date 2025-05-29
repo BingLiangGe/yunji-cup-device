@@ -38,6 +38,7 @@ public class SysInfoReport extends AbsTranReportMsg {
         SysInfoReportResp sysInfo = (SysInfoReportResp) msg;
         log.info("ReportMsgHandler channelRead0 msg:{}", JsonUtil.toJsonString(msg));
         CupDeviceInfoDTO devInfo = DeviceConvert.convert(sysInfo);
+        log.info("ReportMsgHandler channelRead0 info:{}", JsonUtil.toJsonString(devInfo));
         ContainerPO containerPO = deviceService.findByChipImei(imei);
         if (devInfo.getEventId() != null && devInfo.getEventId() > 0) {
             Date updateTime = deviceService.getUpdateTime(devInfo.getEventId());
@@ -51,19 +52,15 @@ public class SysInfoReport extends AbsTranReportMsg {
                 if (devInfo.getCargoDoorStatus() == 1 && devInfo.getDustProofDoorStatus() == 1 && devInfo.getShoppingDoorStatus() == 1) {
                     deviceService.eventFinish(devInfo.getEventId());
                 }
-                Integer orderNum = deviceService.getEventParamNum(devInfo.getEventId(),DeviceEventEnum.ORDER.name());
-                if (orderNum != null) {
-                    if (devInfo.getTrayInfraredStatus().equals(1)){
-                        deviceService.clearStrandedNum(containerPO.getContainerId());
-                    }else {
-                        deviceService.addStrandedNum(containerPO.getContainerId(),orderNum);
-                    }
+                Integer orderNum = deviceService.getEventParamNum(devInfo.getEventId(), DeviceEventEnum.ORDER.name());
+                log.debug("ReportMsgHandler channelRead0 infraredStatus{},eventId{}",devInfo.getTrayInfraredStatus(),devInfo.getEventId());
+                if (devInfo.getTrayInfraredStatus().equals(1)) {
+                    deviceService.clearStrandedNum(containerPO.getContainerId());}
+                if (orderNum != null && devInfo.getTrayInfraredStatus().equals(2) && !devInfo.getEventId().equals(containerPO.getEventId())) {
+                    deviceService.addStrandedNum(containerPO.getContainerId(), orderNum, devInfo.getEventId());
                 }
             }
-
         }
-
-        int runtimeStatus = 1;
 
         // 数据结果更新到缓存
         DeviceInfoCache.createInfo(devInfo);
